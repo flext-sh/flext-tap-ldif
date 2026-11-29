@@ -26,26 +26,18 @@ if TYPE_CHECKING:
         FlextTapLdifTypes,
         FlextTapLdifUtilities,
         FlextTapLdifVersion,
-        __author__,
-        __author_email__,
-        __description__,
-        __license__,
-        __title__,
-        __url__,
-        __version__,
-        __version_info__,
         config,
         main,
         settings,
         tap_ldif,
     )
+    from flext_tap_ldif.services import FlextTapLdifExtractService
     from tests.base import TestsFlextTapLdifServiceBase, s
     from tests.constants import TestsFlextTapLdifConstants, c
     from tests.models import TestsFlextTapLdifModels, m
     from tests.protocols import TestsFlextTapLdifProtocols, p
     from tests.settings import TestsFlextTapLdifSettings
     from tests.typings import TestsFlextTapLdifTypes, t
-    from tests.unit import TestsFlextTapLdifExtractSupport
     from tests.utilities import TestsFlextTapLdifUtilities, u
 
 
@@ -53,6 +45,7 @@ __all__: tuple[str, ...] = (
     "FlextTapLdifCli",
     "FlextTapLdifConfig",
     "FlextTapLdifConstants",
+    "FlextTapLdifExtractService",
     "FlextTapLdifModels",
     "FlextTapLdifProtocols",
     "FlextTapLdifService",
@@ -62,21 +55,12 @@ __all__: tuple[str, ...] = (
     "FlextTapLdifUtilities",
     "FlextTapLdifVersion",
     "TestsFlextTapLdifConstants",
-    "TestsFlextTapLdifExtractSupport",
     "TestsFlextTapLdifModels",
     "TestsFlextTapLdifProtocols",
     "TestsFlextTapLdifServiceBase",
     "TestsFlextTapLdifSettings",
     "TestsFlextTapLdifTypes",
     "TestsFlextTapLdifUtilities",
-    "__author__",
-    "__author_email__",
-    "__description__",
-    "__license__",
-    "__title__",
-    "__url__",
-    "__version__",
-    "__version_info__",
     "api",
     "c",
     "config",
@@ -106,6 +90,7 @@ install_lazy_exports(
         "FlextTapLdifCli": "flext_tap_ldif",
         "FlextTapLdifConfig": "flext_tap_ldif",
         "FlextTapLdifConstants": "flext_tap_ldif",
+        "FlextTapLdifExtractService": "flext_tap_ldif.services",
         "FlextTapLdifModels": "flext_tap_ldif",
         "FlextTapLdifProtocols": "flext_tap_ldif",
         "FlextTapLdifService": "flext_tap_ldif",
@@ -115,21 +100,12 @@ install_lazy_exports(
         "FlextTapLdifUtilities": "flext_tap_ldif",
         "FlextTapLdifVersion": "flext_tap_ldif",
         "TestsFlextTapLdifConstants": ".constants",
-        "TestsFlextTapLdifExtractSupport": ".unit",
         "TestsFlextTapLdifModels": ".models",
         "TestsFlextTapLdifProtocols": ".protocols",
         "TestsFlextTapLdifServiceBase": ".base",
         "TestsFlextTapLdifSettings": ".settings",
         "TestsFlextTapLdifTypes": ".typings",
         "TestsFlextTapLdifUtilities": ".utilities",
-        "__author__": "flext_tap_ldif",
-        "__author_email__": "flext_tap_ldif",
-        "__description__": "flext_tap_ldif",
-        "__license__": "flext_tap_ldif",
-        "__title__": "flext_tap_ldif",
-        "__url__": "flext_tap_ldif",
-        "__version__": "flext_tap_ldif",
-        "__version_info__": "flext_tap_ldif",
         "api": "flext_tests",
         "c": ".constants",
         "config": "flext_tap_ldif",
