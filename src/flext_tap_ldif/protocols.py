@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT Tap LDIF Protocols — domain-specific LDIF tap protocol facade.
 
 The 5 inner ``TapLdif.*`` Protocol classes that previously lived here had
