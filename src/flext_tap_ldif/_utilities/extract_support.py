@@ -14,17 +14,15 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from pathlib import Path
-from typing import ClassVar
 
 from flext_meltano import r, u
 
-from flext_tap_ldif import c, config, m, p, settings, t
+import flext_tap_ldif
+from flext_tap_ldif import c, m, p, t
 
 
 class FlextTapLdifUtilitiesExtractSupport:
     """Extract helpers consumed by the tap services and CLI facade."""
-
-    logger: ClassVar[p.Logger] = u.fetch_logger(__name__)
 
     @staticmethod
     def tap_ldif() -> m.TapLdif.TapLdif:
@@ -34,7 +32,7 @@ class FlextTapLdifUtilitiesExtractSupport:
             The resulting ``m.TapLdif``.
 
         """
-        payload: t.JsonMapping = config.TapLdif.model_dump()
+        payload: t.JsonMapping = flext_tap_ldif.config.TapLdif.model_dump()
         return m.TapLdif.TapLdif.model_validate(dict(payload))
 
     @staticmethod
@@ -55,7 +53,7 @@ class FlextTapLdifUtilitiesExtractSupport:
         )
         return m.Meltano.TapSpec(
             tap_name=c.TapLdif.TAP_NAME,
-            config_jsonschema=type(settings).model_json_schema(),
+            config_jsonschema=type(flext_tap_ldif.settings).model_json_schema(),
             streams=streams,
         )
 
