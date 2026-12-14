@@ -23,5 +23,4 @@ install_lazy_exports(
     globals(),
     {"FlextTapLdifConstantsBase": ".base", "FlextTapLdifConstantsValues": ".values"},
     public_exports=__all__,
-    deferred_members=("FlextTapLdifConstantsValues",),
 )
