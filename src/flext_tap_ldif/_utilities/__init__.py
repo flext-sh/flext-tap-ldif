@@ -31,5 +31,4 @@ install_lazy_exports(
         "FlextTapLdifUtilitiesExtractSupport": ".extract_support",
     },
     public_exports=__all__,
-    deferred_members=("FlextTapLdifUtilitiesExtractSupport",),
 )
