@@ -57,7 +57,15 @@ if TYPE_CHECKING:
 
 
 def __getattr__(name: str) -> FlextTapLdifService:
-    """Resolve tap_ldif on first access."""
+    """Resolve the public singleton on first access.
+
+    Returns:
+        The shared instance.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
     if name == "tap_ldif":
         return FlextTapLdifService.fetch_global()
     raise AttributeError(name)
