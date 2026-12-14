@@ -12,9 +12,15 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 from collections.abc import Sequence
-from pathlib import Path
+from typing import TYPE_CHECKING
 
-from flext_tap_ldif import c, m, p, r, s, t, u
+import flext_tap_ldif
+from flext_tap_ldif import m, s, t, u
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from flext_tap_ldif import p
 
 
 class FlextTapLdifExtractService(s):
@@ -53,17 +59,21 @@ class FlextTapLdifExtractService(s):
             The resulting ``p.Result[Sequence[t.JsonMapping]]``.
 
         """
-        encoding_raw = config_map.get("encoding", c.DEFAULT_ENCODING)
-        encoding = encoding_raw if isinstance(encoding_raw, str) else c.DEFAULT_ENCODING
+        encoding_raw = config_map.get("encoding", flext_tap_ldif.c.DEFAULT_ENCODING)
+        encoding = (
+            encoding_raw
+            if isinstance(encoding_raw, str)
+            else flext_tap_ldif.c.DEFAULT_ENCODING
+        )
         all_records: list[t.JsonMapping] = []
 
         for file_path in files:
             read_res = self._read_and_parse(file_path, encoding)
             if read_res.failure:
-                return r[Sequence[t.JsonMapping]].from_failure(read_res)
+                return flext_tap_ldif.r[Sequence[t.JsonMapping]].from_failure(read_res)
             all_records.extend(read_res.value)
 
-        return r[Sequence[t.JsonMapping]].ok(all_records)
+        return flext_tap_ldif.r[Sequence[t.JsonMapping]].ok(all_records)
 
     def _read_and_parse(
         self,
@@ -83,13 +93,13 @@ class FlextTapLdifExtractService(s):
         try:
             content = file_path.read_text(encoding=encoding)
         except OSError as exc:
-            return r[Sequence[t.JsonMapping]].fail(
+            return flext_tap_ldif.r[Sequence[t.JsonMapping]].fail(
                 f"Failed to read LDIF file {file_path}: {exc}",
             )
 
         parse_result = self.ldif.parse_ldif(content)
         if parse_result.failure:
-            return r[Sequence[t.JsonMapping]].from_failure(parse_result)
+            return flext_tap_ldif.r[Sequence[t.JsonMapping]].from_failure(parse_result)
 
         records: list[t.JsonMapping] = [
             u.TapLdif.pack_entry(
@@ -98,7 +108,7 @@ class FlextTapLdifExtractService(s):
             )
             for raw_entry in parse_result.value.entries
         ]
-        return r[Sequence[t.JsonMapping]].ok(records)
+        return flext_tap_ldif.r[Sequence[t.JsonMapping]].ok(records)
 
 
 __all__: list[str] = ["FlextTapLdifExtractService"]
