@@ -11,11 +11,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Annotated, override
+from typing import TYPE_CHECKING, Annotated, override
 
 from flext_meltano import FlextMeltanoTapServiceBase
 
-from flext_tap_ldif import c, m, p, t, u
+import flext_tap_ldif
+from flext_tap_ldif import c, m, p, t
 from flext_tap_ldif.services import FlextTapLdifExtractService
 
 
@@ -43,13 +44,23 @@ class FlextTapLdifService(FlextMeltanoTapServiceBase):
         """
         _ = settings
         tap: p.Meltano.SingerTapInstance = self.build_declarative_tap(
-            u.TapLdif.tap_spec(),
+            flext_tap_ldif.u.TapLdif.tap_spec(),
             FlextTapLdifExtractService(),
         )
         return tap
 
 
-tap_ldif: FlextTapLdifService = FlextTapLdifService.fetch_global()
-"""Process-wide FlextTapLdifService facade singleton from the service container."""
+if TYPE_CHECKING:
+    tap_ldif: FlextTapLdifService
+    """Process-wide FlextTapLdifService facade singleton from the service
+    container."""
+
+
+def __getattr__(name: str) -> FlextTapLdifService:
+    """Resolve tap_ldif on first access."""
+    if name == "tap_ldif":
+        return FlextTapLdifService.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextTapLdifService", "tap_ldif"]

@@ -10,9 +10,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
-from flext_tap_ldif import tap_ldif
+import flext_tap_ldif
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 class FlextTapLdifCli:
@@ -31,7 +34,7 @@ class FlextTapLdifCli:
 
         """
         _ = cls
-        exit_code: int = tap_ldif.cli_main(args)
+        exit_code: int = flext_tap_ldif.tap_ldif.cli_main(args)
         return exit_code
 
 
