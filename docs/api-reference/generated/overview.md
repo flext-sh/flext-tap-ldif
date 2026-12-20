@@ -19,14 +19,13 @@
   Typed
 - Project class: `integration`
 - Keywords: `data-extraction`, `enterprise`, `etl`, `flext`, `singer`, `tap`, `typed`
-- Main facades: `FlextTapLdifCli`, `FlextTapLdifConfig`, `FlextTapLdifConstants`,
-  `FlextTapLdifModels`, `FlextTapLdifProtocols`, `FlextTapLdifService`,
-  `FlextTapLdifServiceBase`, `FlextTapLdifSettings` (+3 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextTapLdifCli`, `FlextTapLdifConfig`,
-  `FlextTapLdifConstants`, `FlextTapLdifModels`, `FlextTapLdifProtocols`,
-  `FlextTapLdifService`, `FlextTapLdifServiceBase`, `FlextTapLdifSettings`,
-  `FlextTapLdifTypes`, `FlextTapLdifUtilities` (+5 more)
+- Main facades: `FlextTapLdifVersion`, `FlextTapLdifConfig`, `FlextTapLdifSettings`,
+  `FlextTapLdifService`, `FlextTapLdifServiceBase`, `FlextTapLdifCli`,
+  `FlextTapLdifConstants`, `FlextTapLdifModels` (+3 more)
+- Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `x`
+- Public symbol exports: `FlextTapLdifVersion`, `FlextTapLdifConfig`, `config`,
+  `FlextTapLdifSettings`, `settings`, `FlextTapLdifService`, `tap_ldif`,
+  `FlextTapLdifServiceBase`, `FlextTapLdifCli`, `main` (+5 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `8`
 
