@@ -53,8 +53,8 @@ class FlextTapLdifSettings(FlextSettings):
         )
 
 
-if TYPE_CHECKING:
-    settings: FlextTapLdifSettings
+settings: FlextTapLdifSettings
+"""The process-wide validated settings singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextTapLdifSettings:
