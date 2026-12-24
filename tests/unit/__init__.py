@@ -15,11 +15,9 @@ if TYPE_CHECKING:
     from tests.unit.test_extract_support import TestsFlextTapLdifExtractSupport
 
 
-__all__: tuple[str, ...] = ("TestsFlextTapLdifExtractSupport",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "TestsFlextTapLdifExtractSupport": ".test_extract_support",
+}
+__all__ = ("TestsFlextTapLdifExtractSupport",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"TestsFlextTapLdifExtractSupport": ".test_extract_support"},
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
