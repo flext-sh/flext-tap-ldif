@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsProtocols
 
-from flext_tap_ldif import FlextTapLdifProtocols
+from tests import FlextTapLdifProtocols
 
 
 class TestsFlextTapLdifProtocols(FlextTestsProtocols, FlextTapLdifProtocols):

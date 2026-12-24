@@ -15,8 +15,7 @@ from typing import Annotated, override
 
 from flext_meltano import FlextMeltanoTapServiceBase
 
-import flext_tap_ldif
-from flext_tap_ldif import c, m, p, t
+from flext_tap_ldif import c, m, p, t, u
 from flext_tap_ldif.services import FlextTapLdifExtractService
 
 
@@ -44,7 +43,7 @@ class FlextTapLdifService(FlextMeltanoTapServiceBase):
         """
         _ = settings
         tap: p.Meltano.SingerTapInstance = self.build_declarative_tap(
-            flext_tap_ldif.u.TapLdif.tap_spec(),
+            u.TapLdif.tap_spec(),
             FlextTapLdifExtractService(),
         )
         return tap

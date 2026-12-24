@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import flext_tap_ldif
+from flext_tap_ldif import tap_ldif
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -34,7 +34,7 @@ class FlextTapLdifCli:
 
         """
         _ = cls
-        exit_code: int = flext_tap_ldif.tap_ldif.cli_main(args)
+        exit_code: int = tap_ldif.cli_main(args)
         return exit_code
 
 

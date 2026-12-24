@@ -11,7 +11,7 @@ from collections.abc import Mapping, Sequence
 
 from flext_tests import FlextTestsTypes
 
-from flext_tap_ldif import FlextTapLdifTypes
+from tests import FlextTapLdifTypes
 
 
 class TestsFlextTapLdifTypes(FlextTestsTypes, FlextTapLdifTypes):

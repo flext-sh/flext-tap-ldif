@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsConstants
 
-from flext_tap_ldif import FlextTapLdifConstants
+from tests import FlextTapLdifConstants
 
 
 class TestsFlextTapLdifConstants(FlextTestsConstants, FlextTapLdifConstants):
