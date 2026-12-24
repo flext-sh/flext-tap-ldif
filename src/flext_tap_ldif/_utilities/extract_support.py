@@ -18,8 +18,7 @@ from typing import TYPE_CHECKING
 
 from flext_meltano import r, u
 
-import flext_tap_ldif
-from flext_tap_ldif import m, t
+from flext_tap_ldif import c, config, m, settings, t
 
 if TYPE_CHECKING:
     from flext_tap_ldif import p
@@ -36,7 +35,7 @@ class FlextTapLdifUtilitiesExtractSupport:
             The resulting ``m.TapLdif``.
 
         """
-        payload: t.JsonMapping = flext_tap_ldif.config.TapLdif.model_dump()
+        payload: t.JsonMapping = config.TapLdif.model_dump()
         return m.TapLdif.TapLdif.model_validate(dict(payload))
 
     @staticmethod
@@ -56,8 +55,8 @@ class FlextTapLdifUtilitiesExtractSupport:
             for rule in FlextTapLdifUtilitiesExtractSupport.tap_ldif().streams
         )
         return m.Meltano.TapSpec(
-            tap_name=flext_tap_ldif.c.TapLdif.TAP_NAME,
-            config_jsonschema=type(flext_tap_ldif.settings).model_json_schema(),
+            tap_name=c.TapLdif.TAP_NAME,
+            config_jsonschema=type(settings).model_json_schema(),
             streams=streams,
         )
 
@@ -106,14 +105,12 @@ class FlextTapLdifUtilitiesExtractSupport:
         dir_path_raw = source.get("directory_path")
         pattern_raw = source.get("file_pattern", "*.ldif")
         pattern = pattern_raw if isinstance(pattern_raw, str) else "*.ldif"
-        max_size_mb = source.get(
-            "max_file_size_mb", flext_tap_ldif.c.TapLdif.MAX_FILE_SIZE_MB
-        )
+        max_size_mb = source.get("max_file_size_mb", c.TapLdif.MAX_FILE_SIZE_MB)
         max_bytes = (
             (
                 max_size_mb
                 if isinstance(max_size_mb, int)
-                else flext_tap_ldif.c.TapLdif.MAX_FILE_SIZE_MB
+                else c.TapLdif.MAX_FILE_SIZE_MB
             )
             * 1024
             * 1024
@@ -156,21 +153,21 @@ class FlextTapLdifUtilitiesExtractSupport:
             else {},
         )
         return u.Cli.JSON_MAPPING_ADAPTER.validate_python({
-            flext_tap_ldif.c.TapLdif.EntrySchema.DN_FIELD: dn_val,
-            flext_tap_ldif.c.TapLdif.EntrySchema.ATTRIBUTES_FIELD: attrs_dict,
-            flext_tap_ldif.c.TapLdif.EntrySchema.OBJECT_CLASS_FIELD: attrs_dict.get(
+            c.TapLdif.EntrySchema.DN_FIELD: dn_val,
+            c.TapLdif.EntrySchema.ATTRIBUTES_FIELD: attrs_dict,
+            c.TapLdif.EntrySchema.OBJECT_CLASS_FIELD: attrs_dict.get(
                 "objectClass",
                 [],
             ),
-            flext_tap_ldif.c.TapLdif.EntrySchema.CHANGE_TYPE_FIELD: (
-                flext_tap_ldif.c.TapLdif.EntrySchema.DEFAULT_CHANGE_TYPE
+            c.TapLdif.EntrySchema.CHANGE_TYPE_FIELD: (
+                c.TapLdif.EntrySchema.DEFAULT_CHANGE_TYPE
             ),
-            flext_tap_ldif.c.TapLdif.EntrySchema.SOURCE_FILE_FIELD: str(file_path),
-            flext_tap_ldif.c.TapLdif.EntrySchema.LINE_NUMBER_FIELD: (
-                flext_tap_ldif.c.TapLdif.EntrySchema.DEFAULT_LINE_NUMBER
+            c.TapLdif.EntrySchema.SOURCE_FILE_FIELD: str(file_path),
+            c.TapLdif.EntrySchema.LINE_NUMBER_FIELD: (
+                c.TapLdif.EntrySchema.DEFAULT_LINE_NUMBER
             ),
-            flext_tap_ldif.c.TapLdif.EntrySchema.ENTRY_SIZE_FIELD: len(
-                str(entry).encode(flext_tap_ldif.c.DEFAULT_ENCODING),
+            c.TapLdif.EntrySchema.ENTRY_SIZE_FIELD: len(
+                str(entry).encode(c.DEFAULT_ENCODING),
             ),
         })
 

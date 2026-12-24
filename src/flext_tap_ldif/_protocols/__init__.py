@@ -15,11 +15,9 @@ if TYPE_CHECKING:
     from flext_tap_ldif._protocols.config import FlextTapLdifProtocolsConfig
 
 
-__all__: tuple[str, ...] = ("FlextTapLdifProtocolsConfig",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapLdifProtocolsConfig": ".config",
+}
+__all__ = ("FlextTapLdifProtocolsConfig",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTapLdifProtocolsConfig": ".config"},
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
