@@ -37,7 +37,43 @@ if TYPE_CHECKING:
     from flext_tap_ldif.utilities import FlextTapLdifUtilities, u
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapLdifCli": ".cli",
+    "FlextTapLdifConfig": "._config",
+    "FlextTapLdifConstants": ".constants",
+    "FlextTapLdifModels": ".models",
+    "FlextTapLdifProtocols": ".protocols",
+    "FlextTapLdifService": ".api",
+    "FlextTapLdifServiceBase": ".base",
+    "FlextTapLdifSettings": "._settings",
+    "FlextTapLdifTypes": ".typings",
+    "FlextTapLdifUtilities": ".utilities",
+    "FlextTapLdifVersion": ".__version__",
+    "__author__": ".__version__",
+    "__author_email__": ".__version__",
+    "__description__": ".__version__",
+    "__license__": ".__version__",
+    "__title__": ".__version__",
+    "__url__": ".__version__",
+    "__version__": ".__version__",
+    "__version_info__": ".__version__",
+    "c": ".constants",
+    "config": "._config",
+    "d": "flext_meltano",
+    "e": "flext_meltano",
+    "h": "flext_meltano",
+    "m": ".models",
+    "main": ".cli",
+    "p": ".protocols",
+    "r": "flext_meltano",
+    "s": ".base",
+    "settings": "._settings",
+    "t": ".typings",
+    "tap_ldif": ".api",
+    "u": ".utilities",
+    "x": "flext_meltano",
+}
+__all__ = (
     "FlextTapLdifCli",
     "FlextTapLdifConfig",
     "FlextTapLdifConstants",
@@ -74,46 +110,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapLdifCli": ".cli",
-        "FlextTapLdifConfig": "._config",
-        "FlextTapLdifConstants": ".constants",
-        "FlextTapLdifModels": ".models",
-        "FlextTapLdifProtocols": ".protocols",
-        "FlextTapLdifService": ".api",
-        "FlextTapLdifServiceBase": ".base",
-        "FlextTapLdifSettings": "._settings",
-        "FlextTapLdifTypes": ".typings",
-        "FlextTapLdifUtilities": ".utilities",
-        "FlextTapLdifVersion": ".__version__",
-        "__author__": ".__version__",
-        "__author_email__": ".__version__",
-        "__description__": ".__version__",
-        "__license__": ".__version__",
-        "__title__": ".__version__",
-        "__url__": ".__version__",
-        "__version_info__": ".__version__",
-        "c": ".constants",
-        "config": "._config",
-        "d": "flext_meltano",
-        "e": "flext_meltano",
-        "h": "flext_meltano",
-        "m": ".models",
-        "main": ".cli",
-        "p": ".protocols",
-        "r": "flext_meltano",
-        "s": ".base",
-        "settings": "._settings",
-        "t": ".typings",
-        "tap_ldif": ".api",
-        "u": ".utilities",
-        "x": "flext_meltano",
-    },
-    public_exports=__all__,
-)
-
-if not TYPE_CHECKING:
-    from flext_tap_ldif.__version__ import __version__
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
