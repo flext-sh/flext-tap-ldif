@@ -10,7 +10,7 @@ from __future__ import annotations
 from flext_ldif import FlextLdifModels
 from flext_meltano import FlextMeltanoModels
 
-from flext_tap_ldif._models import FlextTapLdifModelsBase, FlextTapLdifModelsConfig
+from flext_tap_ldif._models import FlextTapLdifModelsBase
 
 
 class FlextTapLdifModels(
@@ -19,7 +19,9 @@ class FlextTapLdifModels(
 ):
     """Facade for tap-ldif data models."""
 
-    class TapLdif(FlextTapLdifModelsBase, FlextTapLdifModelsConfig):
+    class TapLdif(
+        FlextTapLdifModelsBase,
+    ):
         """Domain namespace of the package parts."""
 
 

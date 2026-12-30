@@ -17,8 +17,6 @@ from __future__ import annotations
 from flext_ldif import FlextLdifProtocols
 from flext_meltano import FlextMeltanoProtocols
 
-from flext_tap_ldif._protocols import FlextTapLdifProtocolsConfig
-
 
 class FlextTapLdifProtocols(
     FlextMeltanoProtocols,
@@ -26,7 +24,7 @@ class FlextTapLdifProtocols(
 ):
     """Singer Tap LDIF protocols facade — composes Meltano + LDIF."""
 
-    class TapLdif(FlextTapLdifProtocolsConfig):
+    class TapLdif:
         """Domain namespace of the package parts."""
 
 
