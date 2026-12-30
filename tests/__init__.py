@@ -27,7 +27,6 @@ if TYPE_CHECKING:
         FlextTapLdifUtilities,
         FlextTapLdifVersion,
         config,
-        main,
         settings,
         tap_ldif,
     )
@@ -68,7 +67,6 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "e": "flext_tests",
     "h": "flext_tests",
     "m": ".models",
-    "main": "flext_tap_ldif",
     "p": ".protocols",
     "r": "flext_tests",
     "s": ".base",
@@ -109,7 +107,6 @@ __all__ = (
     "e",
     "h",
     "m",
-    "main",
     "p",
     "r",
     "s",

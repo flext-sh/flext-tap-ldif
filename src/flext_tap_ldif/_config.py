@@ -2,9 +2,10 @@
 
 Business-rule SSOT: the stream contracts (name, Singer schema, primary keys)
 live in the packaged ``flext_tap_ldif/config/tap-ldif.yaml`` under the ``TapLdif:``
-key and are exposed through the open ``config.TapLdif`` namespace (``extra="allow"``).
-The typed validated view of that namespace is built by the consumers in the
-``u`` family (``u.TapLdif.tap_ldif()``) — config never imports the model layer
+key and are exposed through the ``config.TapLdif`` JSON document.
+The ``u.TapLdif.tap_ldif()`` reader validates the stream entries through Core
+EntryCatalog (ADR-043). Each stream ID, ordered primary keys and JSON object
+schema pass to the Singer tap spec. Config keeps its layer direction
 (ADR-005 §2).
 Config holds the business rules; ``settings`` holds the adjustable runtime
 parameters (``.env`` / env vars / local settings / CLI).
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 from typing import Annotated
 
+from flext_core import t
 from flext_meltano import FlextMeltanoConfig, m
 
 
@@ -26,20 +28,20 @@ class FlextTapLdifConfig(FlextMeltanoConfig):
 
     ``FlextMeltanoConfig`` already carries ``FlextSettings`` first (ENFORCE-042),
     so the class stays a frozen, YAML-validated config singleton. The YAML
-    ``TapLdif:`` slice is exposed as an open namespace; the typed validated
+    ``TapLdif:`` slice is exposed as JSON; the typed validated
     view lives behind ``u.TapLdif.tap_ldif()``.
     """
 
     TapLdif: Annotated[
-        m.Meltano.MeltanoNamespace,
+        t.JsonMapping,
         m.Field(
-            description="Open namespace exposing ``config/*.yaml`` under ``TapLdif``.",
+            description="Packaged Entry catalog document for TapLdif.",
         ),
-    ] = m.Meltano.MeltanoNamespace()
+    ] = m.Field(default_factory=dict)
 
 
 config: FlextTapLdifConfig
-"""The process-wide frozen config singleton; resolved on first read."""
+"The process-wide frozen config singleton; resolved on first read."
 
 
 def __getattr__(name: str) -> FlextTapLdifConfig:

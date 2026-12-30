@@ -24,15 +24,20 @@ class TestsFlextTapLdifExtractSupport:
     def test_tap_spec_declares_every_configured_stream() -> None:
         """The tap spec mirrors the configured stream rules and tap name."""
         spec = u.TapLdif.tap_spec()
+        entries = u.TapLdif.tap_ldif().entries(c.TapLdif.STREAM_KIND)
 
         tm.that(spec.tap_name, eq=c.TapLdif.TAP_NAME)
         tm.that(
             [stream.name for stream in spec.streams],
-            eq=[rule.name for rule in u.TapLdif.tap_ldif().streams],
+            eq=[entry.id for entry in entries],
         )
         tm.that(
             [list(stream.primary_keys) for stream in spec.streams],
-            eq=[list(rule.primary_keys) for rule in u.TapLdif.tap_ldif().streams],
+            eq=[list(entry.texts(c.TapLdif.STREAM_PRIMARY_KEYS)) for entry in entries],
+        )
+        tm.that(
+            [stream.json_schema for stream in spec.streams],
+            eq=[entry.payload(c.TapLdif.STREAM_SCHEMA_KEY) for entry in entries],
         )
 
     @staticmethod

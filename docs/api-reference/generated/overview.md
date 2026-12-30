@@ -25,7 +25,7 @@
 - Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `x`
 - Public symbol exports: `FlextTapLdifVersion`, `FlextTapLdifConfig`, `config`,
   `FlextTapLdifSettings`, `settings`, `FlextTapLdifService`, `tap_ldif`,
-  `FlextTapLdifServiceBase`, `FlextTapLdifCli`, `main` (+5 more)
+  `FlextTapLdifServiceBase`, `FlextTapLdifCli`, `FlextTapLdifConstants` (+4 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `8`
 

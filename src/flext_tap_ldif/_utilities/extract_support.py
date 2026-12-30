@@ -28,15 +28,9 @@ class FlextTapLdifUtilitiesExtractSupport:
     """Extract helpers consumed by the tap services and CLI facade."""
 
     @staticmethod
-    def tap_ldif() -> m.TapLdif.TapLdif:
-        """Validated TapLdif business-rule config (streams and their contracts).
-
-        Returns:
-            The resulting ``m.TapLdif``.
-
-        """
-        payload: t.JsonMapping = config.TapLdif.model_dump()
-        return m.TapLdif.TapLdif.model_validate(dict(payload))
+    def tap_ldif() -> p.EntryCatalog:
+        """Return the validated catalog of configured Singer streams."""
+        return m.EntryCatalog.from_document(config.TapLdif)
 
     @staticmethod
     def tap_spec() -> p.Meltano.TapSpec:
@@ -48,11 +42,15 @@ class FlextTapLdifUtilitiesExtractSupport:
         """
         streams = tuple(
             m.Meltano.StreamSpec(
-                name=rule.name,
-                json_schema=rule.stream_schema,
-                primary_keys=tuple(rule.primary_keys),
+                name=rule.id,
+                json_schema=u.strict_json_mapping_adapter().validate_python(
+                    rule.payload(c.TapLdif.STREAM_SCHEMA_KEY),
+                ),
+                primary_keys=rule.texts(c.TapLdif.STREAM_PRIMARY_KEYS),
             )
-            for rule in FlextTapLdifUtilitiesExtractSupport.tap_ldif().streams
+            for rule in FlextTapLdifUtilitiesExtractSupport.tap_ldif().entries(
+                c.TapLdif.STREAM_KIND
+            )
         )
         return m.Meltano.TapSpec(
             tap_name=c.TapLdif.TAP_NAME,
@@ -90,8 +88,8 @@ class FlextTapLdifUtilitiesExtractSupport:
             return r[Sequence[Path]].fail("No LDIF files discovered")
         return r[Sequence[Path]].ok(matched)
 
-    @staticmethod
-    def resolve_files(source: t.JsonMapping) -> p.Result[Sequence[Path]]:
+    @classmethod
+    def resolve_files(cls, source: t.JsonMapping) -> p.Result[Sequence[Path]]:
         """Discover LDIF files from the tap runtime config mapping.
 
         Args:
@@ -117,13 +115,13 @@ class FlextTapLdifUtilitiesExtractSupport:
         )
 
         if isinstance(file_path_raw, str) and file_path_raw:
-            return FlextTapLdifUtilitiesExtractSupport._resolve_single_file(
+            return cls._resolve_single_file(
                 file_path_raw,
                 max_bytes,
             )
 
         if isinstance(dir_path_raw, str) and dir_path_raw:
-            return FlextTapLdifUtilitiesExtractSupport._resolve_dir_files(
+            return cls._resolve_dir_files(
                 dir_path_raw,
                 pattern,
                 max_bytes,
