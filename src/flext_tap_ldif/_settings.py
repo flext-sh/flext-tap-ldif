@@ -12,18 +12,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Annotated, ClassVar
 
-from flext_core import FlextSettings, m, t
-from pydantic_settings import SettingsConfigDict
+from flext_core import FlextSettings, FlextSettingsConfig, m
 
 
 class FlextTapLdifSettings(FlextSettings):
     """Tap-LDIF runtime settings; fields under ``settings.TapLdif.*``."""
 
-    model_config: ClassVar[t.SettingsConfigDict] = SettingsConfigDict(
-        env_prefix="FLEXT_TAP_LDIF_",
-        env_nested_delimiter="__",
-        extra="ignore",
-        validate_assignment=True,
+    model_config: ClassVar[FlextSettingsConfig.SettingsConfigDict] = (
+        FlextSettingsConfig.SettingsConfigDict(
+            env_prefix="FLEXT_TAP_LDIF_",
+            env_nested_delimiter="__",
+            extra="ignore",
+            validate_assignment=True,
+        )
     )
 
     class _TapLdif(m.StrictModel):
