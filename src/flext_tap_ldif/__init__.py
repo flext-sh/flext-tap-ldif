@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from flext_tap_ldif._settings import FlextTapLdifSettings, settings
     from flext_tap_ldif.api import FlextTapLdifService, tap_ldif
     from flext_tap_ldif.base import FlextTapLdifServiceBase, s
-    from flext_tap_ldif.cli import FlextTapLdifCli, main
+    from flext_tap_ldif.cli import FlextTapLdifCli
     from flext_tap_ldif.constants import FlextTapLdifConstants, c
     from flext_tap_ldif.models import FlextTapLdifModels, m
     from flext_tap_ldif.protocols import FlextTapLdifProtocols, p
@@ -63,7 +63,6 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "e": "flext_meltano",
     "h": "flext_meltano",
     "m": ".models",
-    "main": ".cli",
     "p": ".protocols",
     "r": "flext_meltano",
     "s": ".base",
@@ -99,7 +98,6 @@ __all__ = (
     "e",
     "h",
     "m",
-    "main",
     "p",
     "r",
     "s",

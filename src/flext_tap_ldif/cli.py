@@ -22,6 +22,20 @@ class FlextTapLdifCli:
     """Canonical CLI wrapper for tap-ldif service execution."""
 
     @classmethod
+    def main(cls, args: Sequence[str] | None = None) -> int:
+        """Run the canonical tap-ldif CLI.
+
+        Args:
+        args: Optional CLI arguments; None delegates argv handling to the
+            Singer CLI.
+
+        Returns:
+        The resulting int.
+
+        """
+        return cls.run(args)
+
+    @classmethod
     def run(cls, args: Sequence[str] | None = None) -> int:
         """Run the tap entry point through the FLEXT service facade.
 
@@ -38,21 +52,7 @@ class FlextTapLdifCli:
         return exit_code
 
 
-def main(args: Sequence[str] | None = None) -> int:
-    """Run the canonical tap-ldif CLI.
-
-    Args:
-        args: Optional CLI arguments; None delegates argv handling to the
-            Singer CLI.
-
-    Returns:
-        The resulting int.
-
-    """
-    return FlextTapLdifCli.run(args)
-
-
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(FlextTapLdifCli.main())
 
-__all__: list[str] = ["FlextTapLdifCli", "main"]
+__all__: list[str] = ["FlextTapLdifCli"]

@@ -1,0 +1,11 @@
+dn: uid=ada,ou=people,dc=example,dc=com
+objectClass: inetOrgPerson
+uid: ada
+cn: Ada Example
+sn: Example
+
+dn: uid=alan,ou=people,dc=example,dc=com
+objectClass: inetOrgPerson
+uid: alan
+cn: Alan Example
+sn: Example

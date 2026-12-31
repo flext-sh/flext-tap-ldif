@@ -1,6 +1,10 @@
 TapLdif:
+  kinds:
+    stream:
+      primary_keys: {many: true, required: true}
+      schema: {syntax: json, required: true}
   streams:
-    - name: ldif_entries
+    - id: ldif_entries
       primary_keys: ["dn"]
       schema:
         type: object
